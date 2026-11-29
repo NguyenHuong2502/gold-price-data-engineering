@@ -11,4 +11,8 @@ __pycache__/
 
 # VS Code local settings
 .vscode/
-        
+# Application logs
+logs/*.log
+
+# Local environment files
+.env.*    
