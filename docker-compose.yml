@@ -1,0 +1,20 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: gold_price_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - gold_price_data:/var/lib/postgresql/data
+
+volumes:
+  gold_price_data:
