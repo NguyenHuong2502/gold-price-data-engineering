@@ -4,15 +4,36 @@ from datetime import datetime, timezone
 
 url = "https://giavang.now/api/prices?type=SJL1L10"
 
-# gui http get request
-response = None
-
+# ham gọi API
+def fetch_data(url):
+    # gui http get request
+    response = None
 try:
     response = requests.get(url, timeout=10)
     response.raise_for_status()
 
-    data = response.json()
+    data = response.json()      
+    if not data["success"] : 
+        print("API fetch data Failed")
+        raise ValueError ("API don't fetch data")
+    else:
+        print("API fetch data sucessfully")
+    if (data["buy"] is None or not isinstance(data["buy"],int) or data["buy"] <= 0) or (data["sell"] is None or not isinstance(data["sell"],int) or data["sell"]<= 0):
+        print("Invalid buy value")
+        raise ValueError ("Invalid buy or sell value")
+    else:
+        print("valid buy value")
 
+    if data["name"] is None or not isinstance(data["name"], str) or data["name"].strip() == "":
+        print("invalid name type")
+        raise ValueError ("Invaled name")
+    else:
+        print("valid name typpe")
+    if data["timestamp"] is None or not isinstance(data["timestamp"], int) or data["timestamp"] <= 0:
+        print("Invalid timestamp")
+        raise ValueError ("Invaled timestamp")
+    else : 
+        print("valid timestamp")
     gold_data = {
         "name": data["name"],
         "buy": data["buy"],
